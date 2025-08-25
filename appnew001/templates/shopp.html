@@ -1,0 +1,31 @@
+<div class="product-section mt-150 mb-150">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-8 offset-lg-2 text-center">
+        <div class="section-title"> 
+          <h3><span class="orange-text">Our</span> Products</h3>
+          <p>Fresh and organic vegetables available at the best price.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row">
+      {% for product in products %}
+        <div class="col-lg-4 col-md-6 text-center">
+          <div class="single-product-item" style="min-height: 420px; padding: 20px; border: 1px solid #eee; border-radius: 10px;">
+            <div class="product-image" style="height: 200px; display: flex; align-items: center; justify-content: center;">
+              {% comment %} <a href="{% url 'singlep' product.id %}"> {% endcomment %}
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-height: 100%; max-width: 100%;">
+              </a>
+            </div>
+            <h3>{{ product.name }}</h3>
+            <p class="product-price"><span>{{ product.unit }}</span> {{ product.price }}$ </p>
+            <a href="{% url 'cart' %}" class="cart-btn"><i class="fas fa-shopping-cart"></i> Add to Cart</a>
+          </div>
+        </div>
+      {% empty %}
+        <p class="text-center">No products available right now.</p>
+      {% endfor %}
+    </div>
+  </div>
+</div>
