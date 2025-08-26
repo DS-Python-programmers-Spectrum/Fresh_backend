@@ -89,7 +89,7 @@
 									<ul class="sub-menu">
 										<li><a href="{% url 'shop' %}">Shop</a></li>
 										<li><a href="{% url 'checkout' %}">Check Out</a></li>
-										<li><a href="{% url 'singlep' %}">Single Product</a></li>
+										
 										<li><a href="{% url 'cart' %}">Cart</a></li>
 									</ul>
 								</li>
@@ -161,33 +161,28 @@
 									<th class="product-quantity">Quantity</th>
 									<th class="product-total">Total</th>
 								</tr>
-							</thead>
-							<tbody>
-								<tr class="table-body-row">
-									<td class="product-remove"><a href="#"><i class="far fa-window-close"></i></a></td>
-									<td class="product-image"><img src="{% static 'assets/img/tomato001.png' %}" alt=""></td>
-									<td class="product-name">Tomato</td>
-									<td class="product-price">$85</td>
-									<td class="product-quantity"><input type="number" placeholder="0"></td>
-									<td class="product-total">1</td>
-								</tr>
-								<tr class="table-body-row">
-									<td class="product-remove"><a href="#"><i class="far fa-window-close"></i></a></td>
-									<td class="product-image"><img src="{% static 'assets/img/onion01.png' %}" alt=""></td>
-									<td class="product-name">Onion</td>
-									<td class="product-price">$70</td>
-									<td class="product-quantity"><input type="number" placeholder="0"></td>
-									<td class="product-total">1</td>
-								</tr>
-								<tr class="table-body-row">
-									<td class="product-remove"><a href="#"><i class="far fa-window-close"></i></a></td>
-									<td class="product-image"><img src="{% static 'assets/img/pottato01.png' %}" alt=""></td>
-									<td class="product-name">Potato</td>
-									<td class="product-price">$35</td>
-									<td class="product-quantity"><input type="number" placeholder="0"></td>
-									<td class="product-total">1</td>
-								</tr>
-							</tbody>
+						<tbody>
+    {% for item in cart_items %}
+    <tr class="table-body-row">
+        <td class="product-remove">
+            <a href="#"><i class="far fa-window-close"></i></a>
+        </td>
+        <td class="product-image">
+            <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}">
+        </td>
+        <td class="product-name">{{ item.product.name }}</td>
+        <td class="product-price">${{ item.product.price }}</td>
+        <td class="product-quantity">{{ item.quantity }}</td>
+        <td class="product-total">${{ item.total }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="6" class="text-center">Your cart is empty</td>
+    </tr>
+    {% endfor %}
+</tbody>
+
+
 						</table>
 					</div>
 				</div>
@@ -201,20 +196,21 @@
 									<th>Price</th>
 								</tr>
 							</thead>
-							<tbody>
-								<tr class="total-data">
-									<td><strong>Subtotal: </strong></td>
-									<td>$500</td>
-								</tr>
-								<tr class="total-data">
-									<td><strong>Shipping: </strong></td>
-									<td>$45</td>
-								</tr>
-								<tr class="total-data">
-									<td><strong>Total: </strong></td>
-									<td>$545</td>
-								</tr>
-							</tbody>
+						<tbody>
+    <tr class="total-data">
+        <td><strong>Subtotal: </strong></td>
+        <td>${{ subtotal }}</td>
+    </tr>
+    <tr class="total-data">
+        <td><strong>Shipping: </strong></td>
+        <td>${{ shipping }}</td>
+    </tr>
+    <tr class="total-data">
+        <td><strong>Total: </strong></td>
+        <td>${{ total }}</td>
+    </tr>
+</tbody>
+
 						</table>
 						<div class="cart-buttons">
 							<a href="{% url 'cart' %}" class="boxed-btn">Update Cart</a>
